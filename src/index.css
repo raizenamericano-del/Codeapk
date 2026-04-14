@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 100% 98%;
+    --foreground: 252 73% 60%;
+    --card: 0 100% 100%;
+    --card-foreground: 252 73% 60%;
+    --popover: 0 100% 100%;
+    --popover-foreground: 252 73% 60%;
+    --primary: 346 100% 81%;
+    --primary-foreground: 252 73% 60%;
+    --secondary: 207 100% 82%;
+    --secondary-foreground: 252 73% 60%;
+    --muted: 346 50% 95%;
+    --muted-foreground: 252 50% 50%;
+    --accent: 60 100% 86%;
+    --accent-foreground: 252 73% 60%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 346 50% 90%;
+    --input: 346 50% 90%;
+    --ring: 346 100% 81%;
+    --radius: 1.5rem;
+    
+    /* Kawaii Custom Colors */
+    --kawaii-pink: #FF9EB5;
+    --kawaii-blue: #A2D2FF;
+    --kawaii-yellow: #FDFFB6;
+    --kawaii-cream: #FFF5F5;
+    --kawaii-purple: #6C5CE7;
+    --kawaii-green: #95D5B2;
+    --kawaii-red: #FF8C94;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    background-color: var(--kawaii-cream);
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(255, 158, 181, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(162, 210, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(253, 255, 182, 0.1) 0%, transparent 30%);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Fredoka', sans-serif;
+  }
+  .font-body {
+    font-family: 'Nunito', sans-serif;
+  }
+  
+  /* Kawaii Shadow */
+  .shadow-kawaii {
+    box-shadow: 0 8px 32px rgba(255, 158, 181, 0.25);
+  }
+  
+  .shadow-kawaii-hover {
+    box-shadow: 0 12px 40px rgba(255, 158, 181, 0.35);
+  }
+  
+  /* Gradient Backgrounds */
+  .gradient-pink {
+    background: linear-gradient(135deg, #FF9EB5 0%, #FFB8C9 100%);
+  }
+  
+  .gradient-blue {
+    background: linear-gradient(135deg, #A2D2FF 0%, #B8DFFF 100%);
+  }
+  
+  .gradient-yellow {
+    background: linear-gradient(135deg, #FDFFB6 0%, #FFFFD1 100%);
+  }
+  
+  .gradient-purple {
+    background: linear-gradient(135deg, #6C5CE7 0%, #8B7EE8 100%);
+  }
+  
+  /* Chat Bubble Gradients */
+  .gradient-user {
+    background: linear-gradient(135deg, #FF9EB5 0%, #FFB8C9 100%);
+  }
+  
+  .gradient-ai {
+    background: linear-gradient(135deg, #A2D2FF 0%, #B8DFFF 100%);
+  }
+  
+  /* Kawaii Border Radius */
+  .rounded-kawaii {
+    border-radius: 2rem;
+  }
+  
+  .rounded-kawaii-lg {
+    border-radius: 2.5rem;
+  }
+  
+  .rounded-kawaii-full {
+    border-radius: 9999px;
+  }
+  
+  /* Floating Animation */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 3s ease-in-out infinite;
+    animation-delay: 1.5s;
+  }
+  
+  /* Bounce Animation */
+  .animate-bounce-kawaii {
+    animation: bounceKawaii 2s ease-in-out infinite;
+  }
+  
+  /* Pulse Glow */
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+  
+  /* Wiggle Animation */
+  .animate-wiggle {
+    animation: wiggle 0.5s ease-in-out;
+  }
+  
+  /* Sparkle Animation */
+  .animate-sparkle {
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+  
+  /* Heart Beat */
+  .animate-heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  
+  /* Typing Dots */
+  .animate-typing {
+    animation: typing 1.4s infinite ease-in-out both;
+  }
+  
+  .animate-typing-delay-1 {
+    animation-delay: 0s;
+  }
+  
+  .animate-typing-delay-2 {
+    animation-delay: 0.2s;
+  }
+  
+  .animate-typing-delay-3 {
+    animation-delay: 0.4s;
+  }
+  
+  /* Pop In Animation */
+  .animate-pop-in {
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  
+  /* Slide Up Animation */
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+  
+  /* Scale On Hover */
+  .hover-scale {
+    @apply transition-transform duration-300;
+  }
+  .hover-scale:hover {
+    @apply scale-105;
+  }
+  
+  /* Glass Effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  /* Custom Scrollbar */
+  .scrollbar-kawaii::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scrollbar-kawaii::-webkit-scrollbar-track {
+    background: rgba(255, 158, 181, 0.1);
+    border-radius: 10px;
+  }
+  .scrollbar-kawaii::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FF9EB5, #A2D2FF);
+    border-radius: 10px;
+  }
+  .scrollbar-kawaii::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FFB8C9, #B8DFFF);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes bounceKawaii {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 158, 181, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 158, 181, 0.7);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes typing {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-10deg);
+  }
+  70% {
+    transform: scale(1.1) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Particle Canvas */
+.particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
